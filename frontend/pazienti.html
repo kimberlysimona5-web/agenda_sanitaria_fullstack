@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pazienti</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">Centro Medico Aurora — Agenda</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="pazienti.html">Pazienti</a>
+      <a href="medici.html">Medici</a>
+      <a href="appuntamenti.html">Appuntamenti</a>
+      <a href="agenda.html">Agenda</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Gestione pazienti</h1>
+
+    <div class="grid">
+      <div class="card">
+        <h2 class="small">Inserimento / modifica</h2>
+        <div id="msg" class="message"></div>
+
+        <input type="hidden" id="paziente_id" />
+
+        <div class="row">
+          <div>
+            <label>Nome</label>
+            <input id="nome" placeholder="Nome" />
+          </div>
+          <div>
+            <label>Cognome</label>
+            <input id="cognome" placeholder="Cognome" />
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label>Data di nascita (YYYY-MM-DD)</label>
+            <input id="data_nascita" placeholder="1990-05-12" />
+          </div>
+          <div>
+            <label>Codice fiscale</label>
+            <input id="codice_fiscale" placeholder="RSS..." />
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label>Telefono</label>
+            <input id="telefono" placeholder="" />
+          </div>
+          <div>
+            <label>Email</label>
+            <input id="email" placeholder="" />
+          </div>
+        </div>
+
+        <label>Indirizzo</label>
+        <input id="indirizzo" placeholder="" />
+
+        <div class="actions">
+          <button id="btn_salva">Salva</button>
+          <button id="btn_reset" class="secondary">Pulisci</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="small">Elenco pazienti</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nominativo</th>
+              <th>Contatti</th>
+              <th>Azioni</th>
+            </tr>
+          </thead>
+          <tbody id="tabella"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/pazienti.js"></script>
+</body>
+</html>

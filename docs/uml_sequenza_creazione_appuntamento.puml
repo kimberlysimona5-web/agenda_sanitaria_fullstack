@@ -1,0 +1,28 @@
+@startuml
+actor "Segreteria" as U
+participant "Interfaccia web" as FE
+participant "API (backend)" as BE
+database "Database" as DB
+
+U -> FE: Compila form prenotazione\n(paziente, medico, inizio, fine)
+FE -> FE: Controlli locali sui campi\n(obbligatorietà, formato data/ora)
+
+FE -> BE: POST /api/appuntamenti\n(JSON)
+BE -> BE: Validazione dati\n(coerenza inizio/fine)
+BE -> DB: Verifica esistenza paziente e medico
+DB --> BE: Dati trovati
+
+BE -> DB: Ricerca conflitti agenda\n(sovrapposizioni per lo stesso medico)
+DB --> BE: Esito controllo
+
+alt Nessun conflitto
+  BE -> DB: INSERT Appuntamento
+  DB --> BE: Conferma
+  BE --> FE: 201 Creato + dati appuntamento
+  FE --> U: Messaggio di conferma
+else Conflitto agenda
+  BE --> FE: 409 Conflitto
+  FE --> U: Messaggio di errore\n(evidenza sovrapposizione)
+end
+
+@enduml

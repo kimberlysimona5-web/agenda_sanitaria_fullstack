@@ -1,0 +1,16 @@
+@startuml
+actor "Segreteria" as U
+participant "Interfaccia web" as FE
+participant "API (backend)" as BE
+database "Database" as DB
+
+U -> FE: Seleziona appuntamento\n+ conferma eliminazione
+FE -> BE: DELETE /api/appuntamenti/{id}
+BE -> DB: Ricerca appuntamento
+DB --> BE: Appuntamento trovato
+BE -> DB: DELETE Appuntamento
+DB --> BE: Conferma
+BE --> FE: 204 Nessun contenuto
+FE --> U: Aggiornamento elenco\n+ messaggio esito
+
+@enduml

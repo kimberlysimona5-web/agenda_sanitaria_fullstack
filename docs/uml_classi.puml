@@ -1,0 +1,36 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class Paziente {
+  +id: int
+  +nome: string
+  +cognome: string
+  +data_nascita: string
+  +codice_fiscale: string
+  +telefono: string
+  +email: string
+  +indirizzo: string
+}
+
+class Medico {
+  +id: int
+  +nome: string
+  +cognome: string
+  +specializzazione: string
+  +telefono: string
+  +email: string
+}
+
+class Appuntamento {
+  +id: int
+  +inizio: datetime
+  +fine: datetime
+  +descrizione: string
+  +paziente_id: int
+  +medico_id: int
+}
+
+Paziente "1" -- "0..*" Appuntamento
+Medico   "1" -- "0..*" Appuntamento
+
+@enduml

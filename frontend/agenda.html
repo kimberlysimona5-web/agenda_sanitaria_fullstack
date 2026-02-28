@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Agenda</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">Centro Medico Aurora — Agenda</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="pazienti.html">Pazienti</a>
+      <a href="medici.html">Medici</a>
+      <a href="appuntamenti.html">Appuntamenti</a>
+      <a href="agenda.html">Agenda</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Agenda medica</h1>
+
+    <div class="card">
+      <div id="msg" class="message"></div>
+
+      <div class="row">
+        <div>
+          <label>Medico</label>
+          <select id="medico_id"></select>
+        </div>
+        <div>
+          <label>Data (YYYY-MM-DD)</label>
+          <input id="data" placeholder="2026-02-28" />
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="btn_filtra">Filtra</button>
+        <button id="btn_reset" class="secondary">Azzera filtri</button>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Inizio</th>
+            <th>Fine</th>
+            <th>Paziente</th>
+            <th>Medico</th>
+            <th>Descrizione</th>
+          </tr>
+        </thead>
+        <tbody id="tabella"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/agenda.js"></script>
+</body>
+</html>

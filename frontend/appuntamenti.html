@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Appuntamenti</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">Centro Medico Aurora — Agenda</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="pazienti.html">Pazienti</a>
+      <a href="medici.html">Medici</a>
+      <a href="appuntamenti.html">Appuntamenti</a>
+      <a href="agenda.html">Agenda</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Gestione appuntamenti</h1>
+
+    <div class="grid">
+      <div class="card">
+        <h2 class="small">Inserimento / modifica</h2>
+        <div id="msg" class="message"></div>
+
+        <input type="hidden" id="appuntamento_id" />
+
+        <label>Paziente</label>
+        <select id="paziente_id"></select>
+
+        <label>Medico</label>
+        <select id="medico_id"></select>
+
+        <div class="row">
+          <div>
+            <label>Inizio (YYYY-MM-DDTHH:MM)</label>
+            <input id="inizio" placeholder="2026-02-28T10:30" />
+          </div>
+          <div>
+            <label>Fine (YYYY-MM-DDTHH:MM)</label>
+            <input id="fine" placeholder="2026-02-28T11:00" />
+          </div>
+        </div>
+
+        <label>Descrizione</label>
+        <textarea id="descrizione" placeholder="Motivo / note"></textarea>
+
+        <div class="actions">
+          <button id="btn_salva">Salva</button>
+          <button id="btn_reset" class="secondary">Pulisci</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="small">Elenco appuntamenti</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Data e ora</th>
+              <th>Paziente</th>
+              <th>Medico</th>
+              <th>Azioni</th>
+            </tr>
+          </thead>
+          <tbody id="tabella"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/appuntamenti.js"></script>
+</body>
+</html>

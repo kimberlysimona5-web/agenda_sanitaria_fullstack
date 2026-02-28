@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Database locale
+backend/agenda.db
+
+# Node / editor
+node_modules/
+.DS_Store
+.vscode/
+.idea/
